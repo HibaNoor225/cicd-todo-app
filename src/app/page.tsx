@@ -57,18 +57,18 @@ export default function Home() {
     filteredTasks = tasks;
   }
 
-  useEffect(() => {
-    setTasks([
-      { id: uuid(), name: "Natação", isCompleted: false },
-      { id: uuid(), name: "Correr", isCompleted: false },
-      { id: uuid(), name: "Estudar React", isCompleted: true },
-    ]);
-  }, []);
+ useEffect(() => {
+  setTasks([
+    { id: uuid(), name: "Review pull request", isCompleted: false },
+    { id: uuid(), name: "Run npm test locally", isCompleted: false },
+    { id: uuid(), name: "Deploy to Vercel", isCompleted: true },
+  ]);
+}, []);
 
   return (
     <main className={styles.mainContainer}>
       <section className={styles.mainContainer__header}>
-        <h1>todo</h1>
+        <h1>Team Tasks</h1>
         <button
           onClick={toggleTheme}
           className={styles.mainContainer__themeBtn}
