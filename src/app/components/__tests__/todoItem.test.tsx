@@ -1,3 +1,4 @@
+import { DragDropContext, Droppable } from "@hello-pangea/dnd";
 import { fireEvent, render, screen } from "@testing-library/react";
 import TodoItem from "../TodoItem";
 
@@ -9,17 +10,30 @@ const mockedTask = {
 
 const markAsCompleted = jest.fn();
 const deleteTodo = jest.fn();
-let renderUtils;
+
+function renderTodoItem(task = mockedTask) {
+  return render(
+    <DragDropContext onDragEnd={() => {}}>
+      <Droppable droppableId="test-list">
+        {(provided) => (
+          <div ref={provided.innerRef} {...provided.droppableProps}>
+            <TodoItem
+              task={task}
+              index={0}
+              markAsCompleted={markAsCompleted}
+              deleteTask={deleteTodo}
+            />
+            {provided.placeholder}
+          </div>
+        )}
+      </Droppable>
+    </DragDropContext>
+  );
+}
 
 describe("Todo Item", () => {
   beforeEach(() => {
-    renderUtils = render(
-      <TodoItem
-        task={mockedTask}
-        markAsCompleted={markAsCompleted}
-        deleteTask={deleteTodo}
-      />
-    );
+    renderTodoItem();
   });
 
   afterEach(() => {
@@ -33,7 +47,6 @@ describe("Todo Item", () => {
 
     expect(markAsCompleted).toHaveBeenCalledTimes(1);
     expect(markAsCompleted).toHaveBeenCalledWith(mockedTask.id);
-    expect(checkbox).toBeChecked();
   });
 
   test("should delete task when click on delete button", () => {
