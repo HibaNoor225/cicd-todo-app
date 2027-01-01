@@ -68,7 +68,7 @@ export default function Home() {
   return (
     <main className={styles.mainContainer}>
       <section className={styles.mainContainer__header}>
-        <h1>Team Tasks</h1>
+       <h1>Team Tasks — CI/CD</h1> <h1>Team Tasks</h1>
         <button
           onClick={toggleTheme}
           className={styles.mainContainer__themeBtn}
