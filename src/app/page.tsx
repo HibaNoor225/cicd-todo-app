@@ -62,6 +62,7 @@ export default function Home() {
     { id: uuid(), name: "Review pull request", isCompleted: false },
     { id: uuid(), name: "Run npm test locally", isCompleted: false },
     { id: uuid(), name: "Deploy to Vercel", isCompleted: true },
+    { id: uuid(), name: "Added new item to list", isCompleted: false },
   ]);
 }, []);
 
